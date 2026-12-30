@@ -225,7 +225,7 @@ processBtn.addEventListener("click", async function() {
 
             // Upload document
             const response = await fetch(
-                "http://127.0.0.1:8001/api/upload",
+                " https://documind-ai-o0cy.onrender.com/api/upload",
                 {
                     method: "POST",
                     body: formData
@@ -242,7 +242,7 @@ processBtn.addEventListener("click", async function() {
 
             // Extract document text
             const extractionResponse = await fetch(
-                "http://127.0.0.1:8001/api/extract/" +
+                " https://documind-ai-o0cy.onrender.com/api/extract/" +
                 encodeURIComponent(result.saved_filename)
             );
 
@@ -358,7 +358,7 @@ if (chatInput && sendMessage && chatMessages && selectedDocument) {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8001/api/documents"
+                " https://documind-ai-o0cy.onrender.com/api/documents"
             );
 
             const result = await response.json();
@@ -484,7 +484,7 @@ try {
 
         // Run the autonomous AI Agent
         const response = await fetch(
-            "http://127.0.0.1:8001/api/agent/run",
+            " https://documind-ai-o0cy.onrender.com/api/agent/run",
             {
                 method: "POST",
                 headers: {
@@ -541,7 +541,7 @@ try {
         }
 
         const response = await fetch(
-            "http://127.0.0.1:8001/api/agent/chat",
+            " https://documind-ai-o0cy.onrender.com/api/agent/chat",
             {
                 method: "POST",
                 headers: {
@@ -628,7 +628,7 @@ try {
 async function testBackendConnection() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8001/api/connection"
+            " https://documind-ai-o0cy.onrender.com/api/connection"
         );
 
         const data = await response.json();
