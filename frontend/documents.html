@@ -450,7 +450,7 @@ row.querySelector(".document-delete-btn").addEventListener("click", async functi
     try {
 
         const response = await fetch(
-            `http://127.0.0.1:8001/api/documents/${encodeURIComponent(doc.filename)}`,
+            `https://documind-ai-o0cy.onrender.com/api/documents/${encodeURIComponent(doc.filename)}`,
             {
                 method: "DELETE"
             }
