@@ -217,7 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
             formData.append("file", file);
 
             const uploadResponse = await fetch(
-                "http://127.0.0.1:8001/api/upload",
+                "https://documind-ai-o0cy.onrender.com/api/upload",
                 {
                     method: "POST",
                     body: formData
@@ -238,7 +238,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Step 2: Generate questions from the uploaded document
             const response = await fetch(
-                "http://127.0.0.1:8001/api/generate-questions",
+                https://documind-ai-o0cy.onrender.com/api/generate-questions",
                 {
                     method: "POST",
                     headers: {
