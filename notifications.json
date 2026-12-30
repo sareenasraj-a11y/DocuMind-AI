@@ -1,0 +1,50 @@
+[
+    {
+        "notification_id": "c6297fef-7f77-4e76-8e55-a673b95ebda0",
+        "title": "Document Uploaded Successfully",
+        "message": "Your document 'MindScape_Abstract.docx' has been uploaded successfully.",
+        "type": "Success",
+        "timestamp": "2026-12-29 22:15:48",
+        "read": false
+    },
+    {
+        "notification_id": "72ad9914-f572-45d5-a42f-6f99d34ecaa9",
+        "title": "AI Summarization Completed",
+        "message": "Your document 'eaf20757426c4daab21424a9ad7bd35f_MindScape_Abstract.docx' has been summarized successfully.",
+        "type": "Success",
+        "timestamp": "2026-12-29 21:57:08",
+        "read": false
+    },
+    {
+        "notification_id": "5c8709a6-82d1-42d9-beab-bbb9f917e9cf",
+        "title": "AI Agent Chat Completed",
+        "message": "DocuMind AI answered your question about 'eaf20757426c4daab21424a9ad7bd35f_MindScape_Abstract.docx'.",
+        "type": "Success",
+        "timestamp": "2026-12-29 21:39:56",
+        "read": false
+    },
+    {
+        "notification_id": "4df6080a-1952-4dd5-825a-36701311bc3d",
+        "title": "AI Agent Task Completed",
+        "message": "Agent successfully completed 1 task(s) for 'eaf20757426c4daab21424a9ad7bd35f_MindScape_Abstract.docx'.",
+        "type": "Success",
+        "timestamp": "2026-12-29 21:38:44",
+        "read": false
+    },
+    {
+        "notification_id": "b05c2bd1-22de-4b86-b695-1673c2200446",
+        "title": "Document Comparison Completed",
+        "message": "Successfully compared 'c8e7d94c1fbf4704b16899a4fcf05659_JRVSAJ project.docx' and 'eaf20757426c4daab21424a9ad7bd35f_MindScape_Abstract.docx'.",
+        "type": "Success",
+        "timestamp": "2026-12-29 21:28:24",
+        "read": false
+    },
+    {
+        "notification_id": "6556c39a-8b0d-42d9-adbb-65065f64780e",
+        "title": "DocuMind AI Test",
+        "message": "Notifications are connected successfully!",
+        "type": "Info",
+        "timestamp": "2026-12-29 20:24:53",
+        "read": false
+    }
+]

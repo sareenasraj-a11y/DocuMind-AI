@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Comparison | DocuMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page compare-page">
+
+<div class="upload-app">
+
+    <aside class="upload-sidebar">
+<div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+        <a href="dashboard.html" class="upload-back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="documents.html">▣ <span>My Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="summarize.html">◉ <span>Summarization</span></a>
+            <a href="compare.html" class="active">⇄ <span>Document Comparison</span></a>
+            <a href="reports.html">
+    ▧ <span>AI Reports</span>
+</a>
+<a href="questions.html">
+    ? <span>Question Generation</span>
+</a>
+<a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / AI Tools</span>
+                <h1>Document Comparison</h1>
+            </div>
+
+            <span class="upload-status">
+                <span></span> Workspace Ready
+            </span>
+        </header>
+
+        <section class="upload-content">
+
+            <div class="compare-intro">
+                <div>
+                    <span class="compare-eyebrow">AI POWERED DOCUMENT TOOL</span>
+                    <h2>Compare documents intelligently.</h2>
+                    <p>
+                        Analyze two documents to understand their similarities,
+                        differences, and important changes.
+                    </p>
+                </div>
+                <div class="compare-intro-icon">⇄</div>
+            </div>
+
+            <div class="compare-section-heading">
+                <div>
+                    <h2>Select Documents</h2>
+                    <p>Choose two documents you want to compare.</p>
+                </div>
+                <span class="compare-count">2 DOCUMENTS REQUIRED</span>
+            </div>
+
+            <div class="compare-upload-grid">
+
+                <div class="compare-document-card">
+                    <div class="compare-card-heading">
+                        <div class="compare-file-icon">01</div>
+                        <div>
+                            <h3>First Document</h3>
+                            <p>Original document</p>
+                        </div>
+                    </div>
+
+                    <label class="compare-file-area" for="firstDocument">
+                        <span class="compare-upload-icon">↑</span>
+                        <strong>Choose first document</strong>
+                        <small>PDF, DOCX or TXT · Maximum 10 MB</small>
+                        <input
+                            type="file"
+                            id="firstDocument"
+                            accept=".pdf,.docx,.txt"
+                        >
+                    </label>
+
+                    <p id="firstFileName" class="compare-file-name">
+                        No document selected
+                    </p>
+                </div>
+
+                <div class="compare-middle-icon">⇄</div>
+
+                <div class="compare-document-card">
+                    <div class="compare-card-heading">
+                        <div class="compare-file-icon second">02</div>
+                        <div>
+                            <h3>Second Document</h3>
+                            <p>Document to compare</p>
+                        </div>
+                    </div>
+
+                    <label class="compare-file-area" for="secondDocument">
+                        <span class="compare-upload-icon">↑</span>
+                        <strong>Choose second document</strong>
+                        <small>PDF, DOCX or TXT · Maximum 10 MB</small>
+                        <input
+                            type="file"
+                            id="secondDocument"
+                            accept=".pdf,.docx,.txt"
+                        >
+                    </label>
+
+                    <p id="secondFileName" class="compare-file-name">
+                        No document selected
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="compare-settings">
+                <div>
+                    <h3>Comparison Settings</h3>
+                    <p>Choose how you want the documents to be analyzed.</p>
+                </div>
+
+                <div class="compare-setting-control">
+                    <label for="comparisonType">Comparison Type</label>
+                    <select id="comparisonType">
+                        <option value="full">Full Comparison</option>
+                        <option value="similarities">Similarities</option>
+                        <option value="differences">Differences</option>
+                        <option value="changes">Important Changes</option>
+                    </select>
+                </div>
+
+                <div class="compare-setting-control">
+                    <label for="comparisonDetail">Detail Level</label>
+                    <select id="comparisonDetail">
+                        <option value="brief">Brief</option>
+                        <option value="standard" selected>Standard</option>
+                        <option value="detailed">Detailed</option>
+                    </select>
+                </div>
+
+                <button id="compareButton" class="compare-generate-btn">
+                    ⇄ Compare Documents
+                </button>
+            </div>
+
+            <div class="compare-results-panel">
+
+                <div class="compare-results-heading">
+                    <div>
+                        <span class="compare-eyebrow">ANALYSIS RESULTS</span>
+                        <h2>Comparison Report</h2>
+                    </div>
+                    <span class="compare-result-tag">AI ANALYSIS</span>
+                </div>
+
+                <div id="comparePlaceholder" class="compare-placeholder">
+                    <div class="compare-placeholder-icon">⇄</div>
+                    <h3>Your comparison report will appear here</h3>
+                    <p>
+                        Select two documents and click Compare Documents
+                        to see a demonstration report.
+                    </p>
+                </div>
+
+                <div id="compareResult" class="compare-result" hidden>
+
+                    <div class="compare-result-files">
+                        <div>
+                            <small>FIRST DOCUMENT</small>
+                            <strong id="resultFirstName"></strong>
+                        </div>
+                        <span>VS</span>
+                        <div>
+                            <small>SECOND DOCUMENT</small>
+                            <strong id="resultSecondName"></strong>
+                        </div>
+                    </div>
+
+                    <div class="compare-result-message">
+                        <span>ⓘ</span>
+                        This is a demonstration report. Actual document
+                        analysis will be available after AI backend integration.
+                    </div>
+
+                    <div id="comparisonReport" class="comparison-report"></div>
+
+                    <button id="resetComparison" class="compare-reset-btn">
+                        Start New Comparison
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="compare-info-card">
+                <div>✦</div>
+                <section>
+                    <h3>Discover differences with AI</h3>
+                    <p>
+                        The future AI comparison engine will examine document
+                        content and provide meaningful insights instead of
+                        simply comparing filenames.
+                    </p>
+                </section>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+
+<script>
+    const firstInput = document.getElementById("firstDocument");
+    const secondInput = document.getElementById("secondDocument");
+
+    const firstFileName = document.getElementById("firstFileName");
+    const secondFileName = document.getElementById("secondFileName");
+
+    const compareButton = document.getElementById("compareButton");
+    const comparePlaceholder = document.getElementById("comparePlaceholder");
+    const compareResult = document.getElementById("compareResult");
+
+    const comparisonReport = document.getElementById("comparisonReport");
+    const resultFirstName = document.getElementById("resultFirstName");
+    const resultSecondName = document.getElementById("resultSecondName");
+
+    let firstFile = null;
+    let secondFile = null;
+
+    function validateDocument(file) {
+        if (!file) return false;
+
+        const allowed = [".pdf", ".docx"];
+        const extension = file.name.substring(
+            file.name.lastIndexOf(".")
+        ).toLowerCase();
+
+        if (!allowed.includes(extension)) {
+            alert("Please select a PDF or DOCX file.");
+            return false;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Each document must be smaller than 10 MB.");
+            return false;
+        }
+
+        return true;
+    }
+
+    firstInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!validateDocument(file)) {
+            this.value = "";
+            firstFile = null;
+            firstFileName.textContent = "No document selected";
+            return;
+        }
+
+        firstFile = file;
+        firstFileName.textContent = "Selected: " + file.name;
+    });
+
+    secondInput.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) return;
+
+        if (!validateDocument(file)) {
+            this.value = "";
+            secondFile = null;
+            secondFileName.textContent = "No document selected";
+            return;
+        }
+
+        secondFile = file;
+        secondFileName.textContent = "Selected: " + file.name;
+    });
+
+function renderComparisonTable(text) {
+    comparisonReport.innerHTML = "";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "comparison-table-wrapper";
+
+    const table = document.createElement("table");
+    table.className = "comparison-result-table";
+
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    ["Comparison Aspect", "AI Analysis"].forEach(function (heading) {
+        const th = document.createElement("th");
+        th.textContent = heading;
+        headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+
+    const lines = text
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(line => line.length > 0);
+
+    lines.forEach(function (line) {
+        line = line.replace(/^#{1,6}\s*/, "");
+        line = line.replace(/^[-*•]\s*/, "");
+        line = line.replace(/^\d+[\.)]\s*/, "");
+
+        const row = document.createElement("tr");
+        const aspectCell = document.createElement("td");
+        const analysisCell = document.createElement("td");
+
+        const colonIndex = line.indexOf(":");
+
+        if (colonIndex > 0 && colonIndex < 70) {
+            aspectCell.textContent = line.substring(0, colonIndex).trim();
+            analysisCell.textContent = line.substring(colonIndex + 1).trim();
+        } else {
+            aspectCell.textContent = "AI Analysis";
+            analysisCell.textContent = line;
+        }
+
+        row.appendChild(aspectCell);
+        row.appendChild(analysisCell);
+        tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    wrapper.appendChild(table);
+    comparisonReport.appendChild(wrapper);
+}
+
+
+    async function uploadComparisonDocument(file) {
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const response = await fetch(
+            "http://127.0.0.1:8001/api/upload",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                result.detail || "Document upload failed."
+            );
+        }
+
+        return result.saved_filename;
+    }
+
+    compareButton.addEventListener("click", async function () {
+
+        if (!firstFile || !secondFile) {
+            alert("Please select both documents before comparing.");
+            return;
+        }
+
+        if (
+            firstFile.name === secondFile.name &&
+            firstFile.size === secondFile.size &&
+            firstFile.lastModified === secondFile.lastModified
+        ) {
+            alert("Please select two different documents.");
+            return;
+        }
+
+        compareButton.disabled = true;
+        compareButton.textContent = "Uploading and Comparing...";
+        comparisonReport.textContent = "Preparing your AI comparison...";
+        comparePlaceholder.hidden = true;
+        compareResult.hidden = false;
+
+        try {
+
+            // Upload the first document
+            comparisonReport.textContent =
+                "Uploading the first document...";
+
+            const filename1 =
+                await uploadComparisonDocument(firstFile);
+
+            // Upload the second document
+            comparisonReport.textContent =
+                "Uploading the second document...";
+
+            const filename2 =
+                await uploadComparisonDocument(secondFile);
+
+            // Call the AI comparison endpoint
+            comparisonReport.textContent =
+                "Gemini AI is comparing your documents. Please wait...";
+
+            const response = await fetch(
+                "http://127.0.0.1:8001/api/compare-documents",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        filename1: filename1,
+                        filename2: filename2
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "AI comparison failed."
+                );
+            }
+
+            // Display the actual AI comparison
+            resultFirstName.textContent = firstFile.name;
+            resultSecondName.textContent = secondFile.name;
+
+           renderComparisonTable(result.comparison);
+            comparePlaceholder.hidden = true;
+            compareResult.hidden = false;
+
+        } catch (error) {
+
+            comparisonReport.textContent =
+                "Comparison failed: " + error.message;
+
+            comparePlaceholder.hidden = true;
+            compareResult.hidden = false;
+
+        } finally {
+
+            compareButton.disabled = false;
+            compareButton.textContent = "⇄ Compare Documents";
+        }
+    });
+
+    document.getElementById("resetComparison").addEventListener(
+        "click",
+        function () {
+
+            firstInput.value = "";
+            secondInput.value = "";
+
+            firstFile = null;
+            secondFile = null;
+
+            firstFileName.textContent = "No document selected";
+            secondFileName.textContent = "No document selected";
+
+            comparisonReport.textContent = "";
+
+            compareResult.hidden = true;
+            comparePlaceholder.hidden = false;
+        }
+    );
+</script>
+</escape>
+
+
+</body>
+</html>

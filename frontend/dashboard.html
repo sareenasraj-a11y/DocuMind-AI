@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | DocuMind AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page dashboard-page">
+
+<div class="upload-app">
+
+    <!-- SAME SIDEBAR AS UPLOAD PAGE -->
+    <aside class="upload-sidebar">
+<div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+        <a href="dashboard.html" class="upload-back">
+            ← Workspace Overview
+        </a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        
+<nav class="upload-navigation">
+    <a href="dashboard.html" class="active">
+        ⌂ <span>Dashboard</span>
+    </a>
+
+    <a href="upload.html">
+        ▤ <span>Upload Documents</span>
+    </a>
+
+    <a href="chat.html">
+        ✧ <span>AI Assistant</span>
+    </a>
+
+    <a href="documents.html">
+        ▣ <span>My Documents</span>
+    </a>
+    <a href="summarize.html">
+    ◉ <span>Summarization</span>
+</a>
+<a href="compare.html">
+    ⇄ <span>Document Comparison</span>
+</a>
+<a href="reports.html">
+    ▧ <span>AI Reports</span>
+</a>
+<a href="questions.html">
+    ? <span>Question Generation</span>
+</a><a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+
+</nav>
+
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="upload-workspace">
+
+        <!-- SAME HEADER STYLE AS UPLOAD -->
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / Overview</span>
+                <h1>Dashboard</h1>
+            </div>
+
+            <span class="upload-status">
+                <span></span> Workspace Ready
+            </span>
+        </header>
+
+        <section class="upload-content dashboard-content">
+
+            <!-- WELCOME SECTION -->
+            <div class="upload-intro dashboard-intro">
+                <h2>Welcome back! 👋</h2>
+                <p>
+                    Manage your documents, discover insights,
+                    and get answers with DocuMind AI.
+                </p>
+            </div>
+
+            <!-- STATISTICS -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-stats">
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-icon purple">▤</div>
+                        <p>Total Documents</p>
+                        <h2>24</h2>
+                        <small>Documents in your workspace</small>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-icon blue">✧</div>
+                        <p>Questions Asked</p>
+                        <h2>156</h2>
+                        <small>AI-assisted questions</small>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-icon green">▧</div>
+                        <p>Reports Generated</p>
+                        <h2>12</h2>
+                        <small>Reports created</small>
+                    </div>
+
+                    <div class="dashboard-stat-card">
+                        <div class="dashboard-stat-icon orange">◷</div>
+                        <p>Recent Activities</p>
+                        <h2>08</h2>
+                        <small>Activities this week</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Quick Actions</h2>
+                        <p>Choose what you would like to do today.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-actions">
+
+                    <a href="upload.html" class="dashboard-action-card">
+                        <div class="dashboard-action-icon">↑</div>
+                        <h3>Upload Documents</h3>
+                        <p>
+                            Add PDF, DOCX and TXT files to your workspace.
+                        </p>
+                        <span>Get started →</span>
+                    </a>
+
+                    <a href="chat.html" class="dashboard-action-card">
+                        <div class="dashboard-action-icon">✧</div>
+                        <h3>Ask AI Assistant</h3>
+                        <p>
+                            Ask questions and get answers from your documents.
+                        </p>
+                        <span>Start chatting →</span>
+                    </a>
+
+                    <a href="documents.html" class="dashboard-action-card">
+                        <div class="dashboard-action-icon">▤</div>
+                        <h3>Manage Documents</h3>
+                        <p>
+                            View and organize your uploaded documents.
+                        </p>
+                        <span>View documents →</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- RECENT DOCUMENTS -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Recent Documents</h2>
+                        <p>Your recently added documents.</p>
+                    </div>
+
+                    <a href="documents.html" class="dashboard-view-all">
+                        View all →
+                    </a>
+                </div>
+
+                <div class="dashboard-table-container">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Document Name</th>
+                                <th>File Type</th>
+                                <th>Date Added</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Project Documentation</td>
+                                <td>PDF</td>
+                                <td>10 Dec 2026</td>
+                                <td><span class="dashboard-ready">Ready</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Research Paper</td>
+                                <td>PDF</td>
+                                <td>09 Dec 2026</td>
+                                <td><span class="dashboard-ready">Ready</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Meeting Notes</td>
+                                <td>DOCX</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="dashboard-processing">Processing</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- RECENT ACTIVITY -->
+            <section class="dashboard-section">
+
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Your latest workspace updates.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-activity-list">
+
+                    <div class="dashboard-activity-item">
+                        <span class="dashboard-activity-dot"></span>
+                        <div>
+                            <strong>Document uploaded</strong>
+                            <p>Project Documentation.pdf was added.</p>
+                            <small>Recently</small>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-activity-item">
+                        <span class="dashboard-activity-dot"></span>
+                        <div>
+                            <strong>AI Assistant used</strong>
+                            <p>A question was submitted to the assistant.</p>
+                            <small>Recently</small>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-activity-item">
+                        <span class="dashboard-activity-dot"></span>
+                        <div>
+                            <strong>Report generated</strong>
+                            <p>A document summary report was created.</p>
+                            <small>Recently</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

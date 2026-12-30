@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Generation | DocuMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page questions-page">
+
+<div class="upload-app">
+
+    <aside class="upload-sidebar">
+        <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="upload-back">← Back to Dashboard</a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="documents.html">▣ <span>My Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="summarize.html">◉ <span>Summarization</span></a>
+            <a href="compare.html">⇄ <span>Document Comparison</span></a>
+            <a href="reports.html">▧ <span>AI Reports</span></a>
+            <a href="questions.html" class="active">? <span>Question Generation</span></a>
+            <a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / Question Generation</span>
+                <h1>Question Generation</h1>
+            </div>
+            <span class="upload-status"><span></span> Workspace Ready</span>
+        </header>
+
+        <section class="upload-content">
+
+            <div class="questions-intro">
+                <div>
+                    <span>AI-POWERED LEARNING</span>
+                    <h2>Turn your documents into useful questions.</h2>
+                    <p>
+                        Generate practice questions, multiple-choice questions
+                        and important answers from your documents.
+                    </p>
+                </div>
+                <div class="questions-intro-icon">?</div>
+            </div>
+
+            <div class="questions-layout">
+
+                <div class="questions-card">
+                    <h3>Configure Questions</h3>
+                    <p class="questions-subtitle">
+                        Customize the questions you want to generate.
+                    </p>
+
+                    <div class="questions-field">
+                        <label for="questionDocument">Select Document</label>
+                        <input type="file" id="questionDocument"
+                               accept=".pdf,.docx,.txt">
+                        <small>Choose a PDF, DOCX or TXT document (maximum 10 MB).</small>
+                    </div>
+
+                    <div class="questions-field">
+                        <label for="questionType">Question Type</label>
+                        <select id="questionType">
+                            <option value="Multiple Choice Questions">Multiple Choice Questions (MCQ)</option>
+                            <option value="Short Answer Questions">Short Answer Questions</option>
+                            <option value="Long Answer Questions">Long Answer Questions</option>
+                            <option value="True or False Questions">True or False</option>
+                            <option value="Mixed Questions">Mixed Questions</option>
+                        </select>
+                    </div>
+
+                    <div class="questions-field">
+                        <label for="difficulty">Difficulty Level</label>
+                        <select id="difficulty">
+                            <option value="Easy">Easy</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+
+                    <div class="questions-field">
+                        <label for="questionCount">Number of Questions</label>
+                        <select id="questionCount">
+                            <option value="5">5 Questions</option>
+                            <option value="10" selected>10 Questions</option>
+                            <option value="15">15 Questions</option>
+                            <option value="20">20 Questions</option>
+                        </select>
+                    </div>
+
+                    <button id="generateQuestions" class="questions-generate-btn">
+                        ✦ Generate Questions
+                    </button>
+
+                    <p class="questions-note">
+                        Actual document-based question generation will be
+                        enabled through the AI backend.
+                    </p>
+                </div>
+
+                <div class="questions-card questions-result-card">
+                    <div class="questions-result-heading">
+                        <div>
+                            <h3>Generated Questions</h3>
+                            <p class="questions-subtitle">
+                                Your questions and answers will appear here.
+                            </p>
+                        </div>
+                        <span class="questions-result-icon">▤</span>
+                    </div>
+
+                    <div id="questionsPreview" class="questions-preview">
+                        <div class="questions-empty-icon">?</div>
+                        <h3>No Questions Generated</h3>
+                        <p>
+                            Select a document and configure your preferences
+                            to generate questions.
+                        </p>
+                    </div>
+
+                    <div class="questions-actions">
+                        <button id="copyQuestions" disabled>Copy Questions</button>
+                        <button id="downloadQuestions" disabled>Download</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="questions-info">
+                <span>✦</span>
+                <div>
+                    <h3>Smart Question Generation</h3>
+                    <p>
+                        The AI system will identify important concepts,
+                        understand document content and create relevant
+                        questions with answers.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const generateButton = document.getElementById("generateQuestions");
+    const documentSelect = document.getElementById("questionDocument");
+    const questionType = document.getElementById("questionType");
+    const questionCount = document.getElementById("questionCount");
+    const difficulty = document.getElementById("difficulty");
+    const resultContainer = document.getElementById("questionsPreview");
+
+    generateButton.addEventListener("click", async function () {
+
+        const file = documentSelect.files[0];
+        const type = questionType.value;
+        const count = parseInt(questionCount.value);
+        const level = difficulty.value;
+
+        if (!file) {
+            alert("Please select a document.");
+            return;
+        }
+
+        if (!type || !count || count <= 0) {
+            alert("Please select valid question settings.");
+            return;
+        }
+
+        generateButton.disabled = true;
+        generateButton.textContent = "Generating Questions...";
+        resultContainer.textContent = "Uploading document and generating questions...";
+
+        try {
+
+            // Step 1: Upload the selected document
+            const formData = new FormData();
+            formData.append("file", file);
+
+            const uploadResponse = await fetch(
+                "http://127.0.0.1:8001/api/upload",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            const uploadResult = await uploadResponse.json();
+
+            if (!uploadResponse.ok) {
+                throw new Error(uploadResult.detail || "Document upload failed.");
+            }
+
+            const savedFilename = uploadResult.saved_filename;
+
+            if (!savedFilename) {
+                throw new Error("Backend did not return the saved filename.");
+            }
+
+            // Step 2: Generate questions from the uploaded document
+            const response = await fetch(
+                "http://127.0.0.1:8001/api/generate-questions",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        filename: savedFilename,
+                        question_type: type,
+                        num_questions: count,
+                        difficulty: level
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.detail || "Question generation failed.");
+            }
+
+            if (!result.success || !result.generated_questions) {
+                throw new Error("No questions were generated.");
+            }
+
+            
+let questions;
+
+try {
+    questions = JSON.parse(result.generated_questions);
+} catch (error) {
+    throw new Error("Gemini returned invalid JSON. Please generate again.");
+}
+
+if (!Array.isArray(questions)) {
+    throw new Error("Unexpected question format.");
+}
+
+const table = document.createElement("table");
+table.className = "questions-table";
+
+const thead = document.createElement("thead");
+const headerRow = document.createElement("tr");
+
+["No.", "Question", "Options", "Correct Answer", "Explanation"]
+    .forEach(title => {
+        const th = document.createElement("th");
+        th.textContent = title;
+        headerRow.appendChild(th);
+    });
+
+thead.appendChild(headerRow);
+table.appendChild(thead);
+
+const tbody = document.createElement("tbody");
+
+questions.forEach(q => {
+    const row = document.createElement("tr");
+
+    const numberCell = document.createElement("td");
+    numberCell.textContent = q.question_no;
+
+    const questionCell = document.createElement("td");
+    questionCell.textContent = q.question;
+
+    const optionsCell = document.createElement("td");
+
+    if (q.options && typeof q.options === "object") {
+        Object.entries(q.options).forEach(([key, value]) => {
+            const option = document.createElement("div");
+            option.textContent = `${key}. ${value}`;
+            optionsCell.appendChild(option);
+        });
+    } else {
+        optionsCell.textContent = "—";
+    }
+
+    const answerCell = document.createElement("td");
+    answerCell.textContent = q.answer;
+
+    const explanationCell = document.createElement("td");
+    explanationCell.textContent = q.explanation;
+
+    row.append(
+        numberCell,
+        questionCell,
+        optionsCell,
+        answerCell,
+        explanationCell
+    );
+
+    tbody.appendChild(row);
+});
+
+table.appendChild(tbody);
+
+resultContainer.innerHTML = "";
+resultContainer.appendChild(table);
+
+
+        } catch (error) {
+
+            console.error("Question Generation Error:", error);
+
+            resultContainer.textContent = "Error: " + error.message;
+
+            alert("Question Generation Failed:\n" + error.message);
+
+        } finally {
+
+            generateButton.disabled = false;
+            generateButton.textContent = "Generate Questions";
+
+        }
+
+    });
+
+});
+
+</script>
+</body>
+</html>

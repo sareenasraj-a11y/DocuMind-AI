@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Task History | DocuMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page history-page">
+
+<div class="upload-app">
+
+    <aside class="upload-sidebar">
+       <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="upload-back">← Back to Dashboard</a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="documents.html">▣ <span>My Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="summarize.html">◉ <span>Summarization</span></a>
+            <a href="compare.html">⇄ <span>Document Comparison</span></a>
+            <a href="reports.html">▧ <span>AI Reports</span></a>
+            <a href="questions.html">? <span>Question Generation</span></a>
+            <a href="profile.html">◎ <span>Profile & Settings</span></a>
+            <a href="history.html" class="active">◷ <span>AI Task History</span></a>
+            <a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+    </aside>
+
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / Task History</span>
+                <h1>AI Task History</h1>
+            </div>
+            <span class="upload-status"><span></span> Workspace Ready</span>
+        </header>
+
+        <section class="upload-content">
+
+            <div class="history-intro">
+                <div>
+                    <span>WORKSPACE ACTIVITY</span>
+                    <h2>Track your AI activities in one place.</h2>
+                    <p>
+                        Review your previous document analysis,
+                        summaries, comparisons and generated reports.
+                    </p>
+                </div>
+                <div class="history-intro-icon">◷</div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="history-stats">
+
+                <div class="history-stat-card">
+                    <div class="history-stat-icon purple">▤</div>
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">6</h2>
+                    </div>
+                </div>
+
+                <div class="history-stat-card">
+                    <div class="history-stat-icon green">✓</div>
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedTasks">4</h2>
+                    </div>
+                </div>
+
+                <div class="history-stat-card">
+                    <div class="history-stat-icon orange">◷</div>
+                    <div>
+                        <p>Processing</p>
+                        <h2 id="processingTasks">1</h2>
+                    </div>
+                </div>
+
+                <div class="history-stat-card">
+                    <div class="history-stat-icon red">!</div>
+                    <div>
+                        <p>Failed</p>
+                        <h2 id="failedTasks">1</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Task History -->
+            <div class="history-card">
+
+                <div class="history-heading">
+                    <div>
+                        <h3>Recent AI Tasks</h3>
+                        <p>View and manage your previous AI operations.</p>
+                    </div>
+                    <button id="clearHistory" class="history-clear-btn">
+                        Clear History
+                    </button>
+                </div>
+
+                <div class="history-controls">
+                    <input type="text" id="historySearch"
+                           placeholder="Search tasks or documents...">
+
+                    <select id="historyFilter">
+                        <option value="All">All Tasks</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Failed">Failed</option>
+                    </select>
+                </div>
+
+                <div class="history-table-wrap">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Document</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody">
+                            <tr data-status="Completed">
+                                <td>Document Summarization</td>
+                                <td>Research Paper.pdf</td>
+                                <td>15 Dec 2026</td>
+                                <td><span class="history-status completed">Completed</span></td>
+                                <td><button class="history-view-btn">View</button></td>
+                            </tr>
+
+                            <tr data-status="Completed">
+                                <td>Document Comparison</td>
+                                <td>Project Report.docx</td>
+                                <td>14 Dec 2026</td>
+                                <td><span class="history-status completed">Completed</span></td>
+                                <td><button class="history-view-btn">View</button></td>
+                            </tr>
+
+                            <tr data-status="Processing">
+                                <td>AI Report Generation</td>
+                                <td>Business Plan.pdf</td>
+                                <td>14 Dec 2026</td>
+                                <td><span class="history-status processing">Processing</span></td>
+                                <td><button class="history-view-btn">View</button></td>
+                            </tr>
+
+                            <tr data-status="Failed">
+                                <td>Question Generation</td>
+                                <td>Notes.txt</td>
+                                <td>13 Dec 2026</td>
+                                <td><span class="history-status failed">Failed</span></td>
+                                <td><button class="history-view-btn">View</button></td>
+                            </tr>
+
+                            <tr data-status="Completed">
+                                <td>Document Summarization</td>
+                                <td>Project Details.pdf</td>
+                                <td>12 Dec 2026</td>
+                                <td><span class="history-status completed">Completed</span></td>
+                                <td><button class="history-view-btn">View</button></td>
+                            </tr>
+
+                            <tr data-status="Completed">
+                                <td>AI Assistant Query</td>
+                                <td>Technical Guide.pdf</td>
+                                <td>11 Dec 2026</td>
+                                <td><span class="history-status completed">Completed</span></td>
+                                <td><button class="history-view-btn">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="historyEmpty" class="history-empty" hidden>
+                    No matching tasks found.
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<!-- Task Details Modal -->
+<div class="history-modal" id="historyModal">
+    <div class="history-modal-content">
+        <button class="history-close" id="closeHistoryModal">×</button>
+        <h3>Task Details</h3>
+        <div id="historyDetails"></div>
+        <button class="history-modal-btn" id="historyModalDone">Close</button>
+    </div>
+</div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "http://127.0.0.1:8001/api/history";
+
+    const tableBody = document.getElementById("historyTableBody");
+    const search = document.getElementById("historySearch");
+    const filter = document.getElementById("historyFilter");
+    const empty = document.getElementById("historyEmpty");
+    const modal = document.getElementById("historyModal");
+    const details = document.getElementById("historyDetails");
+
+    let taskHistory = [];
+
+    // Safely display text in HTML
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    // Format date and time
+    function formatDate(timestamp) {
+        if (!timestamp) return "N/A";
+
+        const date = new Date(timestamp.replace(" ", "T"));
+
+        if (isNaN(date.getTime())) {
+            return timestamp;
+        }
+
+        return date.toLocaleString();
+    }
+
+    // Update summary cards
+    function updateCounts() {
+        document.getElementById("totalTasks").textContent =
+            taskHistory.length;
+
+        document.getElementById("completedTasks").textContent =
+            taskHistory.filter(task =>
+                task.status.toLowerCase() === "completed"
+            ).length;
+
+        document.getElementById("processingTasks").textContent =
+            taskHistory.filter(task =>
+                task.status.toLowerCase() === "processing"
+            ).length;
+
+        document.getElementById("failedTasks").textContent =
+            taskHistory.filter(task =>
+                task.status.toLowerCase() === "failed"
+            ).length;
+    }
+
+    // Display tasks in the table
+    function displayHistory(tasks) {
+        tableBody.innerHTML = "";
+
+        if (tasks.length === 0) {
+            empty.hidden = false;
+            return;
+        }
+
+        empty.hidden = true;
+
+        tasks.forEach(task => {
+
+            const status = task.status || "Completed";
+            const statusClass = status.toLowerCase();
+
+            const row = document.createElement("tr");
+
+            row.dataset.status = status;
+
+            row.innerHTML = `
+                <td>${escapeHTML(task.task_type)}</td>
+                <td>${escapeHTML(task.filename)}</td>
+                <td>${escapeHTML(formatDate(task.timestamp))}</td>
+                <td>
+                    <span class="history-status ${escapeHTML(statusClass)}">
+                        ${escapeHTML(status)}
+                    </span>
+                </td>
+                <td>
+                    <button class="history-view-btn">View</button>
+                </td>
+            `;
+
+            // Store task details for the View button
+            row.dataset.taskId = task.task_id || "";
+            row.dataset.taskType = task.task_type || "";
+            row.dataset.filename = task.filename || "";
+            row.dataset.status = status;
+            row.dataset.timestamp = task.timestamp || "";
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Search and status filtering
+    function applyFilters() {
+        const term = search.value.toLowerCase();
+        const selectedStatus = filter.value;
+
+        const filteredTasks = taskHistory.filter(task => {
+
+            const text =
+                `${task.task_type} ${task.filename} ${task.status} ${task.timestamp}`
+                .toLowerCase();
+
+            const matchesText = text.includes(term);
+
+            const matchesStatus =
+                selectedStatus === "All" ||
+                task.status === selectedStatus;
+
+            return matchesText && matchesStatus;
+        });
+
+        displayHistory(filteredTasks);
+    }
+
+    // Load real history from FastAPI
+    async function loadHistory() {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5">Loading task history...</td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch(API_URL);
+
+            if (!response.ok) {
+                throw new Error("Failed to retrieve task history.");
+            }
+
+            const data = await response.json();
+
+            if (!data.success) {
+                throw new Error("History API returned an unsuccessful response.");
+            }
+
+            taskHistory = (data.history || []).map(task => ({
+                ...task,
+                status: task.status || "Completed"
+            }));
+
+            updateCounts();
+            applyFilters();
+
+        } catch (error) {
+            console.error("History loading error:", error);
+
+            taskHistory = [];
+            updateCounts();
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="5">
+                        Unable to load history. Check that FastAPI is running.
+                    </td>
+                </tr>
+            `;
+
+            empty.hidden = true;
+        }
+    }
+
+    // View task details
+    tableBody.addEventListener("click", function (event) {
+
+        const button = event.target.closest(".history-view-btn");
+
+        if (!button) return;
+
+        const row = button.closest("tr");
+
+        details.innerHTML = `
+            <p><strong>Task ID:</strong> ${escapeHTML(row.dataset.taskId)}</p>
+            <p><strong>Task:</strong> ${escapeHTML(row.dataset.taskType)}</p>
+            <p><strong>Document:</strong> ${escapeHTML(row.dataset.filename)}</p>
+            <p><strong>Date:</strong> ${escapeHTML(formatDate(row.dataset.timestamp))}</p>
+            <p><strong>Status:</strong> ${escapeHTML(row.dataset.status)}</p>
+        `;
+
+        modal.classList.add("show");
+    });
+
+    // Close modal
+    function closeModal() {
+        modal.classList.remove("show");
+    }
+
+    document.getElementById("closeHistoryModal")
+        .addEventListener("click", closeModal);
+
+    document.getElementById("historyModalDone")
+        .addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    // Search and filter events
+    search.addEventListener("input", applyFilters);
+    filter.addEventListener("change", applyFilters);
+
+    // Backend clear endpoint has not been implemented yet
+    document.getElementById("clearHistory")
+        .addEventListener("click", function () {
+            alert("Clear History requires a backend endpoint. Your saved task records are safe.");
+        });
+
+    // Load actual backend records when page opens
+    loadHistory();
+
+});
+
+</script>
+
+</body>
+</html>

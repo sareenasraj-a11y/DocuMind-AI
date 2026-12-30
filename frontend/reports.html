@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Report Generation | DocuMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page reports-page">
+
+<div class="upload-app">
+
+    <!-- Sidebar -->
+    <aside class="upload-sidebar">
+
+       <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+        <a href="dashboard.html" class="upload-back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="documents.html">▣ <span>My Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="summarize.html">◉ <span>Summarization</span></a>
+            <a href="compare.html">⇄ <span>Document Comparison</span></a>
+            <a href="reports.html" class="active">▧ <span>AI Reports</span></a>
+            <a href="questions.html">
+    ? <span>Question Generation</span>
+</a><a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / AI Reports</span>
+                <h1>AI Report Generation</h1>
+            </div>
+
+            <span class="upload-status">
+                <span></span> Workspace Ready
+            </span>
+        </header>
+
+        <section class="upload-content">
+
+            <div class="reports-intro">
+                <div>
+                    <span class="reports-label">INTELLIGENT REPORTING</span>
+                    <h2>Generate meaningful reports from your documents.</h2>
+                    <p>
+                        Transform your documents into structured reports,
+                        insights, and professional analysis using AI.
+                    </p>
+                </div>
+                <div class="reports-intro-icon">▧</div>
+            </div>
+
+            <div class="reports-layout">
+
+                <!-- Report Configuration -->
+                <div class="reports-card">
+
+                    <div class="reports-card-heading">
+                        <div>
+                            <h3>Configure Your Report</h3>
+                            <p>Choose how you want your report to be generated.</p>
+                        </div>
+                        <span class="reports-step">STEP 01</span>
+                    </div>
+
+                    <div class="reports-field">
+                        <label for="reportType">Report Type</label>
+
+                        <select id="reportType">
+                            <option value="">Select report type</option>
+                            <option value="Project Analysis Report">Project Analysis Report</option>
+                            <option value="Research Report">Research Report</option>
+                            <option value="Business Report">Business Report</option>
+                            <option value="Technical Report">Technical Report</option>
+                            <option value="Executive Summary Report">Executive Summary</option>
+                            <option value="Custom Report">Custom Report</option>
+                        </select>
+                    </div>
+
+                    <div class="reports-field">
+                        <label for="reportDocuments">Select Documents</label>
+
+                        <input
+                            type="file"
+                            id="reportDocuments"
+                            accept=".pdf,.docx,.txt"
+                            multiple
+                        >
+
+                        <small>Select the documents you want to include.</small>
+                    </div>
+
+                    <div class="reports-field">
+                        <label for="reportLength">Report Length</label>
+
+                        <select id="reportLength">
+                            <option value="Brief">Brief</option>
+                            <option value="Standard" selected>Standard</option>
+                            <option value="Detailed">Detailed</option>
+                        </select>
+                    </div>
+
+                    <div class="reports-field">
+                        <label for="reportInstructions">Additional Instructions</label>
+
+                        <textarea
+                            id="reportInstructions"
+                            rows="5"
+                            placeholder="Example: Focus on important findings, challenges, and recommendations..."
+                        ></textarea>
+                    </div>
+
+                    <button class="reports-generate-btn" id="generateReport">
+                        ✦ Generate AI Report
+                    </button>
+
+                    <p class="reports-note">
+                        <span>ⓘ</span>
+                        AI-powered report generation will be connected
+                        to the backend.
+                    </p>
+
+                </div>
+
+                <!-- Report Preview -->
+                <div class="reports-card reports-preview-card">
+
+                    <div class="reports-card-heading">
+                        <div>
+                            <h3>Report Preview</h3>
+                            <p>Your generated report will appear here.</p>
+                        </div>
+                        <span class="reports-preview-icon">▤</span>
+                    </div>
+
+                    <div class="reports-preview" id="reportPreview">
+
+                        <div class="reports-empty-icon">▧</div>
+
+                        <h3>No Report Generated Yet</h3>
+
+                        <p>
+                            Configure your report and click
+                            Generate AI Report to see the result here.
+                        </p>
+
+                    </div>
+
+                    <div class="reports-preview-actions">
+                        <button id="copyReport" disabled>Copy Report</button>
+                        <button id="downloadReport" disabled>Download</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="reports-info">
+                <div class="reports-info-icon">✦</div>
+                <div>
+                    <h3>Intelligent Document Analysis</h3>
+                    <p>
+                        DocuMind AI will analyze your selected documents,
+                        identify relevant information, organize key findings,
+                        and prepare a structured report.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // ======================================
+    // DOCUMIND AI - AI REPORT GENERATION
+    // ======================================
+
+    const generateButton = document.getElementById("generateReport");
+    const preview = document.getElementById("reportPreview");
+    const copyButton = document.getElementById("copyReport");
+    const downloadButton = document.getElementById("downloadReport");
+
+    const reportTypeInput = document.getElementById("reportType");
+    const documentsInput = document.getElementById("reportDocuments");
+    const reportLengthInput = document.getElementById("reportLength");
+    const instructionsInput = document.getElementById("reportInstructions");
+
+    let generatedText = "";
+
+    // ======================================
+    // GENERATE AI REPORT
+    // ======================================
+
+    generateButton.addEventListener("click", async function () {
+
+        const reportType = reportTypeInput.value;
+        const files = documentsInput.files;
+        const reportLength = reportLengthInput.value;
+        const instructions = instructionsInput.value.trim();
+
+        // Validate report type
+        if (!reportType) {
+            alert("Please select a report type.");
+            return;
+        }
+
+        // Validate documents
+        if (files.length === 0) {
+            alert("Please select at least one document.");
+            return;
+        }
+
+        // Validate file sizes
+        for (const file of files) {
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert(file.name + " exceeds the 10 MB limit.");
+                return;
+            }
+        }
+
+        // Prepare files and options for FastAPI
+        const formData = new FormData();
+
+        for (const file of files) {
+            formData.append("files", file);
+        }
+
+        formData.append("report_type", reportType);
+        formData.append("report_length", reportLength);
+        formData.append("instructions", instructions);
+
+        // Show loading status
+        generateButton.disabled = true;
+        generateButton.textContent = "Generating AI Report...";
+
+        copyButton.disabled = true;
+        downloadButton.disabled = true;
+
+        generatedText = "";
+
+        preview.innerHTML = "";
+
+        const loadingHeading = document.createElement("h3");
+        loadingHeading.textContent = "AI Report Generation in Progress";
+
+        const loadingMessage = document.createElement("p");
+        loadingMessage.textContent =
+            "DocuMind AI is analyzing your documents and generating your report. Please wait...";
+
+        preview.appendChild(loadingHeading);
+        preview.appendChild(loadingMessage);
+
+        try {
+
+            // Connect to FastAPI backend
+            const response = await fetch(
+                "http://127.0.0.1:8001/api/generate-report",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            // Read backend response
+            const result = await response.json();
+
+            // Handle backend errors
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "AI report generation failed."
+                );
+            }
+
+            // Check whether report was generated
+            if (!result.success || !result.report) {
+                throw new Error("No report was generated.");
+            }
+
+            generatedText = result.report;
+
+            // ======================================
+            // DISPLAY REAL AI REPORT
+            // ======================================
+
+            preview.innerHTML = "";
+
+            const resultLabel = document.createElement("div");
+            resultLabel.className = "reports-result-label";
+            resultLabel.textContent = "AI GENERATED REPORT";
+
+            const reportHeading = document.createElement("h3");
+            reportHeading.textContent = result.report_type;
+
+            const documentInfo = document.createElement("p");
+            documentInfo.textContent =
+                "Documents analyzed: " + result.document_count;
+
+            const lengthInfo = document.createElement("p");
+            lengthInfo.textContent =
+                "Report Length: " + result.report_length;
+
+            const reportContent = document.createElement("div");
+            reportContent.className = "reports-result-content";
+
+            // Safely display AI-generated content
+            const reportText = document.createElement("p");
+            reportText.style.whiteSpace = "pre-wrap";
+            reportText.style.overflowWrap = "anywhere";
+            reportText.textContent = generatedText;
+
+            reportContent.appendChild(reportText);
+
+            preview.appendChild(resultLabel);
+            preview.appendChild(reportHeading);
+            preview.appendChild(documentInfo);
+            preview.appendChild(lengthInfo);
+            preview.appendChild(reportContent);
+
+            // Enable report actions
+            copyButton.disabled = false;
+            downloadButton.disabled = false;
+
+        } catch (error) {
+
+            console.error("AI Report Error:", error);
+
+            preview.innerHTML = "";
+
+            const errorHeading = document.createElement("h3");
+            errorHeading.textContent = "Report Generation Failed";
+
+            const errorMessage = document.createElement("p");
+            errorMessage.textContent = error.message;
+
+            preview.appendChild(errorHeading);
+            preview.appendChild(errorMessage);
+
+            alert(
+                "Could not generate AI report.\n\n" +
+                error.message
+            );
+
+        } finally {
+
+            // Restore generate button
+            generateButton.disabled = false;
+            generateButton.textContent = "✦ Generate AI Report";
+
+        }
+
+    });
+
+    // ======================================
+    // COPY GENERATED REPORT
+    // ======================================
+
+    copyButton.addEventListener("click", async function () {
+
+        if (!generatedText) {
+            return;
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(generatedText);
+
+            alert("AI Report copied successfully!");
+
+        } catch (error) {
+
+            alert("Unable to copy report. Please copy the text manually.");
+
+        }
+
+    });
+
+    // ======================================
+    // DOWNLOAD GENERATED REPORT
+    // ======================================
+
+    downloadButton.addEventListener("click", function () {
+
+        if (!generatedText) {
+            return;
+        }
+
+        const blob = new Blob(
+            [generatedText],
+            {
+                type: "text/plain;charset=utf-8"
+            }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "DocuMind_AI_Report.txt";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+    });
+
+});
+</script>
+
+</body>
+</html>

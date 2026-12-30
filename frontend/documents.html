@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Documents | DocuMind AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page documents-page">
+
+<div class="upload-app">
+
+    <!-- SIDEBAR -->
+    <aside class="upload-sidebar">
+
+        <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="upload-back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="documents.html" class="active">▣ <span>My Documents</span></a>
+            <a href="summarize.html">
+    ◉ <span>Summarization</span>
+</a>
+<a href="compare.html">
+    ⇄ <span>Document Comparison</span>
+</a>
+<a href="reports.html">
+    ▧ <span>AI Reports</span>
+</a>
+<a href="questions.html">
+    ? <span>Question Generation</span>
+</a>
+<a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / Documents</span>
+                <h1>My Documents</h1>
+            </div>
+
+            <span class="upload-status">
+                <span></span> Workspace Ready
+            </span>
+        </header>
+
+        <section class="upload-content documents-content">
+
+            <!-- INTRODUCTION -->
+            <div class="documents-intro">
+                <div>
+                    <h2>Your Document Library</h2>
+                    <p>
+                        View, search and organize all your documents
+                        in one place.
+                    </p>
+                </div>
+
+                <a href="upload.html" class="documents-upload-btn">
+                    + Upload Document
+                </a>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="documents-summary">
+
+                <div class="documents-summary-card">
+                    <div class="documents-summary-icon purple">▤</div>
+                    <p>Total Documents</p>
+                    <h2 id="totalDocuments">4</h2>
+                </div>
+
+                <div class="documents-summary-card">
+                    <div class="documents-summary-icon green">✓</div>
+                    <p>PDF Documents</p>
+                    <h2 id="readyDocuments">3</h2>
+                </div>
+
+                <div class="documents-summary-card">
+                    <div class="documents-summary-icon orange">◷</div>
+                    <p>DOCX Documents</p>
+                    <h2 id="processingDocuments">1</h2>
+                </div>
+
+            </div>
+
+            <!-- DOCUMENT LIBRARY -->
+            <div class="documents-library">
+
+                <div class="documents-library-heading">
+                    <div>
+                        <h2>All Documents</h2>
+                        <p>Manage your uploaded files.</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="documents-controls">
+
+                    <div class="documents-search">
+                        <span>⌕</span>
+                        <input
+                            type="text"
+                            id="documentSearch"
+                            placeholder="Search documents by name..."
+                        >
+                    </div>
+
+                    <select id="documentFilter">
+                        <option value="all">All File Types</option>
+                        <option value="PDF">PDF</option>
+                        <option value="DOCX">DOCX</option>
+                        <option value="TXT">TXT</option>
+                    </select>
+
+                </div>
+
+                <!-- DOCUMENT TABLE -->
+                <div class="documents-table-wrapper">
+
+                    <table class="documents-table">
+
+                        <thead>
+                            <tr>
+                                <th>Document Name</th>
+                                <th>File Type</th>
+                                <th>File Size</th>
+                                <th>Date Added</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="documentsTableBody">
+
+                            <tr data-name="Project Documentation" data-type="PDF"
+                                data-size="2.4 MB" data-date="10 Dec 2026"
+                                data-status="Ready">
+                                <td>
+                                    <div class="document-name-cell">
+                                        <span class="document-file-icon pdf-icon">PDF</span>
+                                        <strong>Project Documentation</strong>
+                                    </div>
+                                </td>
+                                <td>PDF</td>
+                                <td>2.4 MB</td>
+                                <td>10 Dec 2026</td>
+                                <td><span class="document-status ready">Ready</span></td>
+                                <td>
+                                    <button class="document-view-btn" type="button">View</button>
+                                    <button class="document-delete-btn" type="button">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr data-name="Research Paper" data-type="PDF"
+                                data-size="1.8 MB" data-date="09 Dec 2026"
+                                data-status="Ready">
+                                <td>
+                                    <div class="document-name-cell">
+                                        <span class="document-file-icon pdf-icon">PDF</span>
+                                        <strong>Research Paper</strong>
+                                    </div>
+                                </td>
+                                <td>PDF</td>
+                                <td>1.8 MB</td>
+                                <td>09 Dec 2026</td>
+                                <td><span class="document-status ready">Ready</span></td>
+                                <td>
+                                    <button class="document-view-btn" type="button">View</button>
+                                    <button class="document-delete-btn" type="button">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr data-name="Meeting Notes" data-type="DOCX"
+                                data-size="850 KB" data-date="08 Dec 2026"
+                                data-status="Processing">
+                                <td>
+                                    <div class="document-name-cell">
+                                        <span class="document-file-icon docx-icon">DOC</span>
+                                        <strong>Meeting Notes</strong>
+                                    </div>
+                                </td>
+                                <td>DOCX</td>
+                                <td>850 KB</td>
+                                <td>08 Dec 2026</td>
+                                <td><span class="document-status processing">Processing</span></td>
+                                <td>
+                                    <button class="document-view-btn" type="button">View</button>
+                                    <button class="document-delete-btn" type="button">Delete</button>
+                                </td>
+                            </tr>
+
+                            <tr data-name="Project Ideas" data-type="TXT"
+                                data-size="120 KB" data-date="07 Dec 2026"
+                                data-status="Ready">
+                                <td>
+                                    <div class="document-name-cell">
+                                        <span class="document-file-icon txt-icon">TXT</span>
+                                        <strong>Project Ideas</strong>
+                                    </div>
+                                </td>
+                                <td>TXT</td>
+                                <td>120 KB</td>
+                                <td>07 Dec 2026</td>
+                                <td><span class="document-status ready">Ready</span></td>
+                                <td>
+                                    <button class="document-view-btn" type="button">View</button>
+                                    <button class="document-delete-btn" type="button">Delete</button>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <div id="documentsEmpty" class="documents-empty" hidden>
+                        <span>▤</span>
+                        <h3>No documents found</h3>
+                        <p>Try another search or change your file type filter.</p>
+                    </div>
+
+                </div>
+
+                <div class="documents-footer">
+                    <span id="documentsCount">Showing 4 documents</span>
+                    <a href="upload.html">Add more documents →</a>
+                </div>
+
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="documents-information">
+                <span>ℹ</span>
+                <div>
+                    <strong>Document Management</strong>
+                    <p>
+                        Your document library helps you keep your files
+                        organized and accessible for AI-powered analysis.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- DOCUMENT DETAILS MODAL -->
+<div class="document-modal" id="documentModal">
+
+    <div class="document-modal-content">
+
+        <button type="button" class="document-modal-close"
+            id="closeDocumentModal">×</button>
+
+        <div class="document-modal-icon">▤</div>
+
+        <h2 id="modalDocumentName">Document Name</h2>
+        <p class="document-modal-subtitle">Document Information</p>
+
+        <div class="document-details-list">
+            <div>
+                <span>File Type</span>
+                <strong id="modalDocumentType">PDF</strong>
+            </div>
+
+            <div>
+                <span>File Size</span>
+                <strong id="modalDocumentSize">2.4 MB</strong>
+            </div>
+
+            <div>
+                <span>Date Added</span>
+                <strong id="modalDocumentDate">10 Dec 2026</strong>
+            </div>
+
+            <div>
+                <span>Status</span>
+                <strong id="modalDocumentStatus">Ready</strong>
+            </div>
+        </div>
+
+        <button type="button" class="modal-done-btn"
+            id="doneDocumentModal">Done</button>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tableBody = document.getElementById("documentsTableBody");
+    const searchInput = document.getElementById("documentSearch");
+    const filterSelect = document.getElementById("documentFilter");
+    const emptyMessage = document.getElementById("documentsEmpty");
+    const documentsCount = document.getElementById("documentsCount");
+
+    const totalDocuments = document.getElementById("totalDocuments");
+    const pdfDocuments = document.getElementById("readyDocuments");
+    const docxDocuments = document.getElementById("processingDocuments");
+
+    const modal = document.getElementById("documentModal");
+    const closeModal = document.getElementById("closeDocumentModal");
+    const doneModal = document.getElementById("doneDocumentModal");
+
+    let allDocuments = [];
+
+    async function loadDocuments() {
+
+        try {
+
+            const response = await fetch("http://127.0.0.1:8001/api/documents");
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error("Could not load documents.");
+            }
+
+            allDocuments = result.documents || [];
+
+            totalDocuments.textContent = allDocuments.length;
+
+            pdfDocuments.textContent = allDocuments.filter(doc =>
+                doc.display_name.toLowerCase().endsWith(".pdf")
+            ).length;
+
+            docxDocuments.textContent = allDocuments.filter(doc =>
+                doc.display_name.toLowerCase().endsWith(".docx")
+            ).length;
+
+            renderDocuments();
+
+        } catch (error) {
+
+            console.error("Document loading error:", error);
+
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="6">Unable to load documents. Please check your backend.</td>
+                </tr>
+            `;
+
+        }
+    }
+
+    function renderDocuments() {
+
+        const searchText = searchInput.value.toLowerCase();
+        const selectedType = filterSelect.value;
+
+        const filteredDocuments = allDocuments.filter(doc => {
+
+            const name = doc.display_name || doc.filename;
+            const extension = name.split(".").pop().toUpperCase();
+
+            return name.toLowerCase().includes(searchText) &&
+                (selectedType === "all" || extension === selectedType);
+        });
+
+        tableBody.innerHTML = "";
+
+        filteredDocuments.forEach(doc => {
+
+            const name = doc.display_name || doc.filename;
+            const extension = name.split(".").pop().toUpperCase();
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>
+                    <div class="document-name-cell">
+                        <span class="document-file-icon ${extension.toLowerCase()}-icon">${extension}</span>
+                        <strong></strong>
+                    </div>
+                </td>
+                <td>${extension}</td>
+                <td>—</td>
+                <td>—</td>
+                <td><span class="document-status ready">Uploaded</span></td>
+                <td>
+                    <button class="document-view-btn" type="button">View</button>
+                    <button class="document-delete-btn" type="button">Delete</button>
+                </td>
+            `;
+
+            row.querySelector("strong").textContent = name;
+
+            row.querySelector(".document-view-btn").addEventListener("click", function () {
+
+                document.getElementById("modalDocumentName").textContent = name;
+                document.getElementById("modalDocumentType").textContent = extension;
+                document.getElementById("modalDocumentSize").textContent = "Not available";
+                document.getElementById("modalDocumentDate").textContent = "Not available";
+                document.getElementById("modalDocumentStatus").textContent = "Uploaded";
+
+                modal.classList.add("active");
+            });
+
+row.querySelector(".document-delete-btn").addEventListener("click", async function () {
+
+    const confirmDelete = confirm(
+        `Are you sure you want to delete "${name}"?`
+    );
+
+    if (!confirmDelete) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://127.0.0.1:8001/api/documents/${encodeURIComponent(doc.filename)}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.detail || "Document deletion failed.");
+        }
+
+        alert("Document deleted successfully!");
+
+        await loadDocuments();
+
+    } catch (error) {
+
+        console.error("Delete error:", error);
+
+        alert(error.message || "Could not delete document.");
+
+    }
+
+});
+
+
+            tableBody.appendChild(row);
+        });
+
+        emptyMessage.hidden = filteredDocuments.length !== 0;
+
+        documentsCount.textContent =
+            `Showing ${filteredDocuments.length} of ${allDocuments.length} documents`;
+    }
+
+    searchInput.addEventListener("input", renderDocuments);
+    filterSelect.addEventListener("change", renderDocuments);
+
+    closeModal.addEventListener("click", function () {
+        modal.classList.remove("active");
+    });
+
+    doneModal.addEventListener("click", function () {
+        modal.classList.remove("active");
+    });
+
+    modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+            modal.classList.remove("active");
+        }
+    });
+
+    loadDocuments();
+
+});
+</script>
+
+</body>
+</html>
+
+

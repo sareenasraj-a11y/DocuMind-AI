@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | DocuMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page notifications-page">
+
+<div class="upload-app">
+
+    <!-- Sidebar -->
+    <aside class="upload-sidebar">
+       <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="upload-back">← Back to Dashboard</a>
+
+        <p class="upload-menu-title">WORKSPACE</p>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">▦ <span>Dashboard</span></a>
+            <a href="upload.html">↑ <span>Upload Documents</span></a>
+            <a href="documents.html">▤ <span>My Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="summarize.html">≡ <span>Summarization</span></a>
+            <a href="compare.html">⇄ <span>Document Comparison</span></a>
+            <a href="reports.html">▧ <span>AI Reports</span></a>
+            <a href="questions.html">? <span>Question Generation</span></a>
+            <a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+        </nav>
+
+        <p class="upload-menu-title">ACCOUNT</p>
+
+        <nav class="upload-navigation">
+            <a href="profile.html">◉ <span>Profile & Settings</span></a>
+            <a href="history.html">◷ <span>AI Task History</span></a>
+            <a href="notifications.html" class="active">
+                ♧ <span>Notifications</span>
+                <span class="notification-sidebar-count" id="sidebarCount">3</span>
+            </a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <p>DocuMind AI</p>
+            <small>Your intelligent document partner</small>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <div class="upload-breadcrumb">
+                    Workspace / <strong>Notifications</strong>
+                </div>
+                <h2>Notifications</h2>
+            </div>
+
+            <div class="upload-status">
+                <span class="status-dot"></span>
+                Workspace Active
+            </div>
+        </header>
+
+        <section class="upload-content">
+
+            <!-- Heading -->
+            <div class="notifications-hero">
+                <div>
+                    <span class="notifications-tag">STAY UPDATED</span>
+                    <h1>Your Notifications</h1>
+                    <p>
+                        Keep track of document activities, AI tasks,
+                        and important workspace updates.
+                    </p>
+                </div>
+
+                <div class="notifications-hero-icon">♧</div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="notifications-stats">
+
+                <div class="notification-stat-card">
+                    <div class="notification-stat-icon purple">♧</div>
+                    <div>
+                        <p>Total Notifications</p>
+                        <h2 id="totalCount">6</h2>
+                    </div>
+                </div>
+
+                <div class="notification-stat-card">
+                    <div class="notification-stat-icon orange">●</div>
+                    <div>
+                        <p>Unread</p>
+                        <h2 id="unreadCount">3</h2>
+                    </div>
+                </div>
+
+                <div class="notification-stat-card">
+                    <div class="notification-stat-icon green">✓</div>
+                    <div>
+                        <p>Read</p>
+                        <h2 id="readCount">3</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Notification Section -->
+            <div class="notifications-panel">
+
+                <div class="notifications-panel-header">
+                    <div>
+                        <h2>Recent Activity</h2>
+                        <p>Manage your latest workspace updates.</p>
+                    </div>
+
+                    <button class="notification-mark-all"
+                            onclick="markAllRead()">
+                        ✓ Mark all as read
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="notification-filters">
+                    <button class="notification-filter active"
+                            onclick="filterNotifications('all', this)">
+                        All
+                    </button>
+
+                    <button class="notification-filter"
+                            onclick="filterNotifications('unread', this)">
+                        Unread
+                    </button>
+
+                    <button class="notification-filter"
+                            onclick="filterNotifications('read', this)">
+                        Read
+                    </button>
+                </div>
+
+                <!-- Notification List -->
+                <div id="notificationList">
+
+                    <div class="notification-item unread"
+                         data-status="unread">
+
+                        <div class="notification-icon purple">↑</div>
+
+                        <div class="notification-details">
+                            <h3>Document Uploaded Successfully</h3>
+                            <p>
+                                Your Project Documentation.pdf has been
+                                added to the workspace.
+                            </p>
+                            <span>Today · 10:30 AM</span>
+                        </div>
+
+                        <div class="notification-actions">
+                            <span class="unread-dot"></span>
+                            <button onclick="markRead(this)"
+                                    title="Mark as read">✓</button>
+                            <button onclick="deleteNotification(this)"
+                                    title="Delete">×</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item unread"
+                         data-status="unread">
+
+                        <div class="notification-icon green">✓</div>
+
+                        <div class="notification-details">
+                            <h3>AI Summary Completed</h3>
+                            <p>
+                                Your document summary is ready to review.
+                            </p>
+                            <span>Today · 09:45 AM</span>
+                        </div>
+
+                        <div class="notification-actions">
+                            <span class="unread-dot"></span>
+                            <button onclick="markRead(this)"
+                                    title="Mark as read">✓</button>
+                            <button onclick="deleteNotification(this)"
+                                    title="Delete">×</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item unread"
+                         data-status="unread">
+
+                        <div class="notification-icon blue">⇄</div>
+
+                        <div class="notification-details">
+                            <h3>Document Comparison Ready</h3>
+                            <p>
+                                Your comparison task has been completed.
+                            </p>
+                            <span>Yesterday · 04:20 PM</span>
+                        </div>
+
+                        <div class="notification-actions">
+                            <span class="unread-dot"></span>
+                            <button onclick="markRead(this)"
+                                    title="Mark as read">✓</button>
+                            <button onclick="deleteNotification(this)"
+                                    title="Delete">×</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item read"
+                         data-status="read">
+
+                        <div class="notification-icon orange">!</div>
+
+                        <div class="notification-details">
+                            <h3>Storage Reminder</h3>
+                            <p>
+                                Remember to organize your uploaded documents.
+                            </p>
+                            <span>Yesterday · 11:15 AM</span>
+                        </div>
+
+                        <div class="notification-actions">
+                            <button onclick="deleteNotification(this)"
+                                    title="Delete">×</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item read"
+                         data-status="read">
+
+                        <div class="notification-icon purple">✧</div>
+
+                        <div class="notification-details">
+                            <h3>Welcome to DocuMind AI</h3>
+                            <p>
+                                Your intelligent document workspace is ready.
+                            </p>
+                            <span>15 Dec 2026 · 02:00 PM</span>
+                        </div>
+
+                        <div class="notification-actions">
+                            <button onclick="deleteNotification(this)"
+                                    title="Delete">×</button>
+                        </div>
+                    </div>
+
+                    <div class="notification-item read"
+                         data-status="read">
+
+                        <div class="notification-icon blue">?</div>
+
+                        <div class="notification-details">
+                            <h3>New Feature Available</h3>
+                            <p>
+                                Explore the AI question generation feature.
+                            </p>
+                            <span>14 Dec 2026 · 10:00 AM</span>
+                        </div>
+
+                        <div class="notification-actions">
+                            <button onclick="deleteNotification(this)"
+                                    title="Delete">×</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="notification-empty" id="notificationEmpty"
+                     style="display:none;">
+                    <div>♧</div>
+                    <h3>No notifications found</h3>
+                    <p>There are no notifications in this category.</p>
+                </div>
+
+                <div class="notifications-footer">
+                    <span>Showing your workspace notifications</span>
+                    <button onclick="clearNotifications()">
+                        Clear All Notifications
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script>
+    
+const API_URL = "http://127.0.0.1:8001/api/notifications";
+
+const notificationList = document.getElementById("notificationList");
+let currentFilter = "all";
+let notifications = [];
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    }[char]));
+}
+
+function formatDate(timestamp) {
+    if (!timestamp) return "";
+
+    const date = new Date(timestamp.replace(" ", "T"));
+
+    return isNaN(date.getTime()) ? timestamp : date.toLocaleString();
+}
+
+function updateCounts() {
+    const total = notifications.length;
+    const unread = notifications.filter(n => !n.read).length;
+    const read = total - unread;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("unreadCount").textContent = unread;
+    document.getElementById("readCount").textContent = read;
+
+    const sidebarCount = document.getElementById("sidebarCount");
+    sidebarCount.textContent = unread;
+    sidebarCount.style.display = unread === 0 ? "none" : "inline-flex";
+
+    applyFilter();
+}
+
+function displayNotifications() {
+    notificationList.innerHTML = "";
+
+    if (notifications.length === 0) {
+        applyFilter();
+        return;
+    }
+
+    notifications.forEach(notification => {
+        const item = document.createElement("div");
+
+        item.className = `notification-item ${notification.read ? "read" : "unread"}`;
+        item.dataset.status = notification.read ? "read" : "unread";
+        item.dataset.id = notification.notification_id;
+
+        item.innerHTML = `
+            <div class="notification-icon purple">♧</div>
+
+            <div class="notification-details">
+                <h3>${escapeHTML(notification.title)}</h3>
+                <p>${escapeHTML(notification.message)}</p>
+                <span>${escapeHTML(formatDate(notification.timestamp))}</span>
+            </div>
+
+            <div class="notification-actions">
+                ${notification.read ? "" : '<span class="unread-dot"></span>'}
+                ${notification.read ? "" : '<button title="Mark as read" onclick="markRead(this)">✓</button>'}
+                <button title="Delete" onclick="deleteNotification(this)">×</button>
+            </div>
+        `;
+
+        notificationList.appendChild(item);
+    });
+
+    applyFilter();
+}
+
+async function loadNotifications() {
+    notificationList.innerHTML = `
+        <div class="notification-item">
+            <div class="notification-details">
+                <p>Loading notifications...</p>
+            </div>
+        </div>
+    `;
+
+    try {
+        const response = await fetch(API_URL);
+
+        if (!response.ok) {
+            throw new Error("Could not load notifications.");
+        }
+
+        const data = await response.json();
+
+        notifications = data.notifications || [];
+
+        displayNotifications();
+        updateCounts();
+
+    } catch (error) {
+        console.error("Notification loading error:", error);
+
+        notificationList.innerHTML = `
+            <div class="notification-item">
+                <div class="notification-details">
+                    <h3>Unable to load notifications</h3>
+                    <p>Please check whether your FastAPI backend is running.</p>
+                </div>
+            </div>
+        `;
+    }
+}
+
+function filterNotifications(filter, button) {
+    currentFilter = filter;
+
+    document.querySelectorAll(".notification-filter")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    applyFilter();
+}
+
+function applyFilter() {
+    const items = notificationList.querySelectorAll(".notification-item");
+    let visibleCount = 0;
+
+    items.forEach(item => {
+        const status = item.dataset.status;
+
+        const show =
+            currentFilter === "all" ||
+            currentFilter === status;
+
+        item.style.display = show ? "flex" : "none";
+
+        if (show) visibleCount++;
+    });
+
+    document.getElementById("notificationEmpty").style.display =
+        visibleCount === 0 ? "block" : "none";
+}
+
+async function markRead(button) {
+    const item = button.closest(".notification-item");
+    const id = item.dataset.id;
+
+    try {
+        const response = await fetch(`${API_URL}/${encodeURIComponent(id)}/read`, {
+            method: "PUT"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not mark notification as read.");
+        }
+
+        const notification = notifications.find(n => n.notification_id === id);
+
+        if (notification) {
+            notification.read = true;
+        }
+
+        displayNotifications();
+        updateCounts();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function markAllRead() {
+    const unreadNotifications = notifications.filter(n => !n.read);
+
+    try {
+        await Promise.all(unreadNotifications.map(async notification => {
+            const response = await fetch(
+                `${API_URL}/${encodeURIComponent(notification.notification_id)}/read`,
+                { method: "PUT" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not mark all notifications as read.");
+            }
+
+            notification.read = true;
+        }));
+
+        displayNotifications();
+        updateCounts();
+
+    } catch (error) {
+        alert(error.message);
+        await loadNotifications();
+    }
+}
+
+async function deleteNotification(button) {
+    const item = button.closest(".notification-item");
+    const id = item.dataset.id;
+
+    try {
+        const response = await fetch(`${API_URL}/${encodeURIComponent(id)}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not delete notification.");
+        }
+
+        notifications = notifications.filter(n => n.notification_id !== id);
+
+        displayNotifications();
+        updateCounts();
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+async function clearNotifications() {
+    if (!confirm("Are you sure you want to clear all notifications?")) {
+        return;
+    }
+
+    try {
+        await Promise.all(notifications.map(async notification => {
+            const response = await fetch(
+                `${API_URL}/${encodeURIComponent(notification.notification_id)}`,
+                { method: "DELETE" }
+            );
+
+            if (!response.ok) {
+                throw new Error("Could not delete all notifications.");
+            }
+        }));
+
+        notifications = [];
+        displayNotifications();
+        updateCounts();
+
+    } catch (error) {
+        alert(error.message);
+        await loadNotifications();
+    }
+}
+
+loadNotifications();
+
+</script>
+
+</body>
+</html>

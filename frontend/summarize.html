@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Summarization | DocuMind AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page summarize-page">
+
+<div class="upload-app">
+
+    <!-- SIDEBAR -->
+    <aside class="upload-sidebar">
+<div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="upload-back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="documents.html">▣ <span>My Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="summarize.html" class="active">◉ <span>Summarization</span></a>
+            <a href="compare.html">
+    ⇄ <span>Document Comparison</span>
+</a>
+<a href="reports.html">
+    ▧ <span>AI Reports</span>
+</a>
+<a href="questions.html">
+    ? <span>Question Generation</span>
+</a>
+<a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / AI Tools</span>
+                <h1>Document Summarization</h1>
+            </div>
+
+            <span class="upload-status">
+                <span></span> Workspace Ready
+            </span>
+        </header>
+
+        <section class="upload-content">
+
+            <div class="summary-intro">
+                <div>
+                    <span class="summary-eyebrow">AI POWERED DOCUMENT TOOL</span>
+                    <h2>Understand documents faster.</h2>
+                    <p>
+                        Transform lengthy documents into clear, meaningful
+                        summaries with the help of AI.
+                    </p>
+                </div>
+
+                <div class="summary-intro-icon">✦</div>
+            </div>
+
+            <div class="summary-layout">
+
+                <!-- SUMMARY SETTINGS -->
+                <div class="summary-panel">
+
+                    <div class="summary-panel-heading">
+                        <div class="summary-heading-icon">▤</div>
+                        <div>
+                            <h3>Choose Your Document</h3>
+                            <p>Select a document to summarize.</p>
+                        </div>
+                    </div>
+
+                    <label class="summary-label" for="summaryFile">
+                        Select Document
+                    </label>
+
+                    <div class="summary-file-box">
+                        <div class="summary-file-icon">↑</div>
+                        <div>
+                            <strong>Choose a document</strong>
+                            <p>PDF, DOCX or TXT · Maximum 10 MB</p>
+                        </div>
+                        <input
+                            type="file"
+                            id="summaryFile"
+                            accept=".pdf,.docx,.txt"
+                        >
+                    </div>
+
+                    <p id="selectedFileName" class="summary-file-name">
+                        No document selected
+                    </p>
+
+                    <div class="summary-form-group">
+                        <label class="summary-label" for="summaryLength">
+                            Summary Length
+                        </label>
+
+                        <select id="summaryLength">
+                            <option value="short">Short Summary</option>
+                            <option value="medium" selected>Medium Summary</option>
+                            <option value="detailed">Detailed Summary</option>
+                        </select>
+                    </div>
+
+                    <div class="summary-form-group">
+                        <label class="summary-label" for="summaryStyle">
+                            Summary Style
+                        </label>
+
+                        <select id="summaryStyle">
+                            <option value="paragraph">Paragraph</option>
+                            <option value="bullet">Bullet Points</option>
+                            <option value="keypoints">Key Points</option>
+                            <option value="executive">Executive Summary</option>
+                        </select>
+                    </div>
+
+                    <button id="generateSummary" class="summary-generate-btn">
+                        ✦ Generate Summary
+                    </button>
+
+                    <p class="summary-note">
+                        <span>ⓘ</span>
+                        AI summarization will be connected to the backend
+                        in the next development stage.
+                    </p>
+
+                </div>
+
+                <!-- SUMMARY OUTPUT -->
+                <div class="summary-panel summary-output-panel">
+
+                    <div class="summary-output-heading">
+                        <div>
+                            <span class="summary-eyebrow">YOUR RESULTS</span>
+                            <h3>Generated Summary</h3>
+                        </div>
+                        <span class="summary-result-tag">AI OUTPUT</span>
+                    </div>
+
+                    <div id="summaryPlaceholder" class="summary-placeholder">
+                        <div class="summary-placeholder-icon">✧</div>
+                        <h3>Your summary will appear here</h3>
+                        <p>
+                            Select a document and choose your preferred
+                            summary settings to get started.
+                        </p>
+                    </div>
+
+                    <div id="summaryResult" class="summary-result" hidden>
+                        <div class="summary-result-document">
+                            <span>DOCUMENT</span>
+                            <strong id="resultFileName">Document name</strong>
+                        </div>
+
+                        <div class="summary-result-body">
+                            <h4>Summary Preview</h4>
+                            <p id="summaryText"></p>
+                        </div>
+
+                        <div class="summary-result-footer">
+                            <span>Frontend demonstration</span>
+                            <button id="copySummary" type="button">
+                                Copy Summary
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="summary-info-card">
+                <div class="summary-info-icon">✦</div>
+                <div>
+                    <h3>More intelligent document analysis is coming</h3>
+                    <p>
+                        In the next stage, DocuMind AI will extract document
+                        content, understand its meaning, and generate
+                        summaries using the AI backend.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<script>
+    const summaryFile = document.getElementById("summaryFile");
+    const selectedFileName = document.getElementById("selectedFileName");
+    const generateButton = document.getElementById("generateSummary");
+    const summaryPlaceholder = document.getElementById("summaryPlaceholder");
+    const summaryResult = document.getElementById("summaryResult");
+    const summaryText = document.getElementById("summaryText");
+    const resultFileName = document.getElementById("resultFileName");
+    const copyButton = document.getElementById("copySummary");
+
+    let selectedDocument = null;
+
+    summaryFile.addEventListener("change", function () {
+        const file = this.files[0];
+
+        if (!file) {
+            selectedDocument = null;
+            selectedFileName.textContent = "No document selected";
+            return;
+        }
+
+        const allowedTypes = [".pdf", ".docx"];
+        const extension = file.name.substring(
+            file.name.lastIndexOf(".")
+        ).toLowerCase();
+
+        if (!allowedTypes.includes(extension)) {
+            alert("Please select a PDF or DOCX document.");
+            this.value = "";
+            selectedDocument = null;
+            selectedFileName.textContent = "No document selected";
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("File size must be less than 10 MB.");
+            this.value = "";
+            selectedDocument = null;
+            selectedFileName.textContent = "No document selected";
+            return;
+        }
+
+        selectedDocument = file;
+
+        selectedFileName.textContent =
+            "Selected: " + file.name +
+            " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+    });
+
+    generateButton.addEventListener("click", async function () {
+        if (!selectedDocument) {
+            alert("Please select a document first.");
+            return;
+        }
+
+        generateButton.disabled = true;
+        generateButton.textContent = "✦ Analyzing Document...";
+        summaryPlaceholder.hidden = false;
+        summaryPlaceholder.querySelector("h3").textContent =
+            "AI is analyzing your document...";
+        summaryPlaceholder.querySelector("p").textContent =
+            "Please wait while DocuMind AI extracts the text and generates your summary.";
+
+        summaryResult.hidden = true;
+
+        try {
+            // STEP 1: Upload the selected document
+            const formData = new FormData();
+            formData.append("file", selectedDocument);
+
+            const uploadResponse = await fetch(
+                "http://127.0.0.1:8001/api/upload",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+            if (!uploadResponse.ok) {
+                throw new Error("Document upload failed.");
+            }
+
+            const uploadData = await uploadResponse.json();
+
+            // STEP 2: Extract text from the uploaded document
+            const extractResponse = await fetch(
+                "http://127.0.0.1:8001/api/extract/" +
+                encodeURIComponent(uploadData.saved_filename)
+            );
+
+            if (!extractResponse.ok) {
+                throw new Error("Text extraction failed.");
+            }
+
+            const extractData = await extractResponse.json();
+
+            if (!extractData.text || !extractData.text.trim()) {
+                throw new Error("No readable text found in the document.");
+            }
+
+            // STEP 3: Send the uploaded filename to Gemini for summarization
+const summarizeResponse = await fetch(
+    "http://127.0.0.1:8001/api/summarize",
+    {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            filename: uploadData.saved_filename,
+            length: document.getElementById("summaryLength").value,
+            style: document.getElementById("summaryStyle").value
+        })
+    }
+);
+
+if (!summarizeResponse.ok) {
+    const errorData = await summarizeResponse.json();
+
+    throw new Error(
+        typeof errorData.detail === "string"
+            ? errorData.detail
+            : JSON.stringify(errorData.detail)
+    );
+}
+
+const summarizeData = await summarizeResponse.json();
+
+            // STEP 4: Display the generated summary
+            summaryPlaceholder.hidden = true;
+            summaryResult.hidden = false;
+
+            resultFileName.textContent = selectedDocument.name;
+            summaryText.textContent = summarizeData.summary;
+
+        } catch (error) {
+            summaryPlaceholder.hidden = false;
+            summaryPlaceholder.querySelector("h3").textContent =
+                "Unable to summarize document";
+
+            summaryPlaceholder.querySelector("p").textContent =
+                error.message;
+
+            alert("Error: " + (error.message || JSON.stringify(error)));
+
+        } finally {
+            generateButton.disabled = false;
+            generateButton.textContent = "✦ Generate Summary";
+        }
+    });
+
+    copyButton.addEventListener("click", async function () {
+        try {
+            await navigator.clipboard.writeText(summaryText.textContent);
+
+            copyButton.textContent = "Copied!";
+
+            setTimeout(() => {
+                copyButton.textContent = "Copy Summary";
+            }, 1500);
+
+        } catch (error) {
+            alert("Unable to copy. Please select and copy the text manually.");
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+    {
+        "task_id": "74e52930-8412-4747-8536-66bc92c33900",
+        "task_type": "Summarization",
+        "filename": "eaf20757426c4daab21424a9ad7bd35f_MindScape_Abstract.docx",
+        "status": "Completed",
+        "timestamp": "2026-12-29 21:57:08"
+    },
+    {
+        "task_id": "8105735e-0e1c-45a9-94be-edd75e23c11f",
+        "task_type": "Question Generation",
+        "filename": "c8e7d94c1fbf4704b16899a4fcf05659_JRVSAJ project.docx",
+        "status": "Completed",
+        "timestamp": "2026-12-29 21:27:06"
+    },
+    {
+        "task_id": "60fdb75f-c5dd-44c8-81c3-d5415f353caf",
+        "task_type": "Question Generation",
+        "filename": "eaf20757426c4daab21424a9ad7bd35f_MindScape_Abstract.docx",
+        "status": "Completed",
+        "timestamp": "2026-12-29 20:07:16"
+    }
+]

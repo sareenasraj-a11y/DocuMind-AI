@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Upload | DocuMind AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="upload-page">
+
+<div class="upload-app">
+
+    <!-- SIDEBAR -->
+    <aside class="upload-sidebar">
+
+        <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="upload-back">
+            ← Back to Dashboard
+        </a>
+
+        <div class="upload-menu-title">WORKSPACE</div>
+
+        <nav class="upload-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html" class="active">▤ <span>Upload Documents</span></a>
+            <a href="chat.html">✧ <span>AI Assistant</span></a>
+            <a href="documents.html">
+    ▣ <span>My Documents</span>
+</a>
+<a href="summarize.html">
+    ◉ <span>Summarization</span>
+</a>
+<a href="compare.html">
+    ⇄ <span>Document Comparison</span>
+</a>
+<a href="reports.html">
+    ▧ <span>AI Reports</span>
+</a>
+<a href="questions.html">
+    ? <span>Question Generation</span>
+</a>
+<a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+        </nav>
+
+        <div class="upload-sidebar-bottom">
+            <div class="upload-user-avatar">U</div>
+            <div>
+                <strong>Workspace User</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="upload-workspace">
+
+        <header class="upload-topbar">
+            <div>
+                <span class="upload-breadcrumb">Workspace / Documents</span>
+                <h1>Document Upload</h1>
+            </div>
+
+            <span class="upload-status">
+                <span></span> Workspace Ready
+            </span>
+        </header>
+
+        <section class="upload-content">
+
+            <div class="upload-intro">
+                <h2>Bring your documents to life.</h2>
+                <p>
+                    Upload your files and let DocuMind AI help you
+                    discover information, insights and knowledge.
+                </p>
+            </div>
+
+            <!-- UPLOAD AREA -->
+            <div class="upload-card">
+
+                <div class="upload-card-heading">
+                    <div>
+                        <h3>Upload your documents</h3>
+                        <p>Select files from your computer or drag them here.</p>
+                    </div>
+                    <div class="upload-heading-icon">↑</div>
+                </div>
+
+                <div class="professional-drop-area" id="dropArea">
+
+                    <div class="cloud-upload-icon">☁</div>
+
+                    <h3>Drag and drop your files here</h3>
+
+                    <p>or browse files from your computer</p>
+
+                    <input
+                        type="file"
+                        id="documentInput"
+                        accept=".pdf,.docx,.txt"
+                        multiple
+                        hidden
+                    >
+
+                    <button type="button"
+                        class="browse-files-btn"
+                        onclick="document.getElementById('documentInput').click()">
+                        Browse Files
+                    </button>
+
+                    <div class="supported-formats">
+                        <span>PDF</span>
+                        <span>DOCX</span>
+                        <span>TXT</span>
+                        <small>Maximum 10 MB per file</small>
+                    </div>
+
+                </div>
+
+                <!-- SELECTED FILES -->
+                <div class="selected-documents">
+
+                    <div class="selected-heading">
+                        <div>
+                            <h3>Selected Documents</h3>
+                            <p>Review your files before uploading.</p>
+                        </div>
+                    </div>
+
+                    <div id="fileList" class="professional-file-list">
+                        <div class="upload-empty-state">
+                            <span>▤</span>
+                            <p>No documents selected yet.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="upload-action-area">
+
+                    <p id="uploadMessage">
+                        Your documents are ready when you are.
+                    </p>
+
+                    <button type="button" id="processBtn"
+                        class="start-upload-btn">
+                        Upload Documents <span>→</span>
+                    </button>
+
+                </div>
+                <!-- EXTRACTED DOCUMENT PREVIEW -->
+
+<div id="documentPreview" class="document-preview" hidden>
+
+    <h2>Document Preview</h2>
+
+    <p class="preview-description">
+        Extracted text from your uploaded document.
+    </p>
+
+    <div class="preview-document-info">
+        <strong id="previewFilename">Document Name</strong>
+        <span id="previewCharacterCount">0 characters</span>
+    </div>
+
+    <div class="preview-text-container">
+        <pre id="extractedText"></pre>
+    </div>
+
+</div>
+
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="upload-information">
+
+                <div class="information-icon">🔒</div>
+
+                <div>
+                    <strong>Your documents matter.</strong>
+                    <p>
+                        Your documents will be handled through our
+                        secure document-processing system once backend
+                        integration is completed.
+                    </p>
+                    </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="js/script.js" defer></script>
+                
+
+</body>
+</html>

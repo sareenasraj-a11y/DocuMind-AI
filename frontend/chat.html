@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Assistant | DocuMind AI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <script type="module" src="js/auth-guard.js"></script>
+</head>
+
+<body class="chat-page">
+
+<div class="chat-app">
+
+    <!-- SIDEBAR -->
+    <aside class="chat-sidebar">
+
+        <div class="upload-brand">
+    <div class="upload-brand-icon">
+        <img src="images/documind-icon.png"
+             alt="DocuMind AI Logo">
+    </div>
+    <span>DocuMind AI</span>
+</div>
+
+        <a href="dashboard.html" class="back-dashboard">
+            ← Back to Dashboard
+        </a>
+
+        <div class="sidebar-section-title">WORKSPACE</div>
+
+        <nav class="chat-navigation">
+            <a href="dashboard.html">⌂ <span>Dashboard</span></a>
+            <a href="upload.html">▤ <span>Upload Documents</span></a>
+            <a href="chat.html" class="selected">✧ <span>AI Assistant</span></a>
+            <a href="documents.html">
+    ▣ <span>My Documents</span>
+</a>
+<a href="summarize.html">
+    ◉ <span>Summarization</span>
+</a>
+<a href="compare.html">
+    ⇄ <span>Document Comparison</span>
+</a>
+<a href="reports.html">
+    ▧ <span>AI Reports</span>
+</a>
+<a href="questions.html">
+    ? <span>Question Generation</span>
+</a>
+<a href="profile.html">
+    ◉ <span>Profile & Settings</span>
+</a>
+<a href="history.html">
+    ◷ <span>AI Task History</span>
+</a>
+<a href="notifications.html">
+    ♧ <span>Notifications</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="sidebar-section-title">TOOLS</div>
+
+        <div class="chat-tools">
+            <div>✧ <span>Document Summary</span></div>
+            <div>⇄ <span>Compare Documents</span></div>
+            <div>▧ <span>Generate Reports</span></div>
+            <div>◎ <span>Extract Key Points</span></div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-avatar">U</div>
+            <div class="profile-details">
+                <strong>Workspace User</strong>
+                <span>Personal Workspace</span>
+            </div>
+            <a href="login.html" title="Logout">↗</a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="chat-workspace">
+
+        <!-- TOP BAR -->
+        <header class="chat-topbar">
+            <div>
+                <span class="breadcrumb">Workspace / AI Assistant</span>
+                <h1>AI Assistant</h1>
+            </div>
+
+            <div class="topbar-status">
+                <span class="status-dot"></span>
+                Assistant Ready
+            </div>
+        </header>
+
+        <!-- CHAT CONTENT -->
+        <section class="chat-content">
+
+            <div class="chat-introduction">
+                <div class="large-ai-icon">✧</div>
+
+                <span class="welcome-label">YOUR DOCUMENT INTELLIGENCE PARTNER</span>
+
+                <h2>What would you like to<br>
+                    <span>understand today?</span>
+                </h2>
+
+                <p>
+                    Ask questions, explore your documents, discover insights,
+                    and turn complex information into clear answers.
+                </p>
+            </div>
+
+            <!-- SUGGESTIONS -->
+            <div class="prompt-grid">
+
+                <button class="prompt-card suggestion-btn"
+                    data-question="Summarize my document">
+                    <span class="prompt-icon purple-icon">▤</span>
+                    <strong>Summarize Documents</strong>
+                    <small>Get clear and concise summaries.</small>
+                </button>
+
+                <button class="prompt-card suggestion-btn"
+                    data-question="Explain the important points">
+                    <span class="prompt-icon blue-icon">✧</span>
+                    <strong>Extract Key Insights</strong>
+                    <small>Discover important information.</small>
+                </button>
+
+                <button class="prompt-card suggestion-btn"
+                    data-question="Compare my documents">
+                    <span class="prompt-icon green-icon">⇄</span>
+                    <strong>Compare Documents</strong>
+                    <small>Find similarities and differences.</small>
+                </button>
+
+                <button class="prompt-card suggestion-btn"
+                    data-question="Generate a report">
+                    <span class="prompt-icon orange-icon">▧</span>
+                    <strong>Generate Reports</strong>
+                    <small>Create structured reports.</small>
+                </button>
+
+            </div>
+
+            <!-- CONVERSATION -->
+            <div class="conversation-panel">
+
+                <div class="conversation-heading">
+                    <div>
+                        <strong>Conversation</strong>
+                        <span>Your AI workspace</span>
+                    </div>
+
+                    <button type="button" id="clearChat">
+                        Clear chat
+                    </button>
+                </div>
+                <!-- DOCUMENT SELECTION -->
+
+<div class="chat-document-selector">
+
+    <label for="selectedDocument">
+        Select a document to ask questions about
+    </label>
+
+    <select id="selectedDocument">
+        <option value="">Loading documents...</option>
+    </select>
+
+    <p id="documentSelectionMessage">
+        Choose an uploaded document to begin.
+    </p>
+
+</div>
+
+                <div class="chat-messages" id="chatMessages">
+
+                    <div class="message ai-message">
+                        <div class="message-avatar">D</div>
+
+                        <div class="message-content">
+                            <strong>DocuMind AI</strong>
+                            <p>
+                                Hello! I'm your document intelligence assistant.
+                                I can help you summarize documents, extract
+                                information, compare files and generate reports.
+                            </p>
+                            <p>How can I help you today?</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- MESSAGE INPUT -->
+                <div class="chat-input-area">
+
+                    <textarea
+                        id="chatInput"
+                        rows="1"
+                        placeholder="Ask DocuMind anything about your documents...">
+                    </textarea>
+
+                    <button type="button" id="sendMessage">
+                        Send <span>➤</span>
+                    </button>
+
+                </div>
+
+                <p class="chat-disclaimer">
+                    DocuMind AI can make mistakes. Verify important information.
+                    Demo responses are currently simulated.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
