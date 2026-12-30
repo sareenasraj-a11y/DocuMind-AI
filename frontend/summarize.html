@@ -296,7 +296,7 @@
             formData.append("file", selectedDocument);
 
             const uploadResponse = await fetch(
-                "http://127.0.0.1:8001/api/upload",
+                "https://documind-ai-o0cy.onrender.com/api/upload",
                 {
                     method: "POST",
                     body: formData
@@ -311,7 +311,7 @@
 
             // STEP 2: Extract text from the uploaded document
             const extractResponse = await fetch(
-                "http://127.0.0.1:8001/api/extract/" +
+                "https://documind-ai-o0cy.onrender.com/api/extract/" +
                 encodeURIComponent(uploadData.saved_filename)
             );
 
@@ -327,7 +327,7 @@
 
             // STEP 3: Send the uploaded filename to Gemini for summarization
 const summarizeResponse = await fetch(
-    "http://127.0.0.1:8001/api/summarize",
+    "https://documind-ai-o0cy.onrender.com/api/summarize",
     {
         method: "POST",
         headers: {
