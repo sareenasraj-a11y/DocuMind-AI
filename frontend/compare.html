@@ -382,7 +382,7 @@ function renderComparisonTable(text) {
         formData.append("file", file);
 
         const response = await fetch(
-            "http://127.0.0.1:8001/api/upload",
+            "https://documind-ai-o0cy.onrender.com/api/upload",
             {
                 method: "POST",
                 body: formData
@@ -443,7 +443,7 @@ function renderComparisonTable(text) {
                 "Gemini AI is comparing your documents. Please wait...";
 
             const response = await fetch(
-                "http://127.0.0.1:8001/api/compare-documents",
+                "https://documind-ai-o0cy.onrender.com/api/compare-documents",
                 {
                     method: "POST",
 
